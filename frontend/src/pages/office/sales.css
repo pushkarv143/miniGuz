@@ -1,0 +1,53 @@
+/* Extras for the office sales, money and after-sale screens. */
+
+.quick-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.greeting { margin-bottom: 1.25rem; }
+.greeting h1 { margin-bottom: 0.15rem; }
+
+.countdown { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1.1rem; border-radius: var(--radius);
+  background: var(--warning-bg); color: var(--warning-text); margin-bottom: 1rem; }
+.countdown .clock { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.countdown.over { background: var(--error-bg); color: var(--error-text); }
+.hold-chip { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--warning-text); }
+.hold-chip.over { color: var(--error-text); }
+
+.money-rows { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; font-size: 0.93rem; margin-bottom: 0.75rem; }
+.money-rows dt { color: var(--muted); }
+.money-rows dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.money-rows .total { font-size: 1.05rem; color: var(--text); padding-top: 0.35rem; border-top: 1px solid var(--border); }
+
+.banner { padding: 0.8rem 1rem; border-radius: var(--radius); margin-bottom: 1rem; display: flex; gap: 0.6rem; align-items: center; }
+.banner.cancelled { background: var(--error-bg); color: var(--error-text); }
+.banner.done { background: var(--success-bg); color: var(--success-text); }
+
+.bar-chart { display: flex; flex-direction: column; gap: 0.55rem; }
+.bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 0.75rem; align-items: center; font-size: 0.9rem; }
+.bar-track { height: 12px; background: var(--bg-sunken); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--primary); border-radius: 999px; min-width: 2px; }
+.bar-fill.amber { background: var(--accent); }
+.bar-fill.blue { background: var(--info-text); }
+.bar-fill.violet { background: var(--violet-text); }
+
+.kanban-card .lead-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: flex-start; }
+.kanban-card .lead-msg { margin: 0.45rem 0; color: var(--text-2); }
+.kanban-card .actions { margin-top: 0.55rem; }
+.kanban-col.drop-new h3 { color: var(--warning-text); }
+.kanban-col.drop-contacted h3 { color: var(--info-text); }
+
+.photo-thumb { width: 96px; height: 72px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-sunken); }
+.inspection-row { display: flex; gap: 0.8rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.inspection-row:last-child { border-bottom: none; }
+.care-card.overdue { border-color: color-mix(in srgb, var(--error-text) 35%, var(--border)); }
+.overdue-text { color: var(--error-text); font-weight: 650; }
+
+.security-section summary { cursor: pointer; font-weight: 650; padding: 0.6rem 0; }
+
+@media (max-width: 600px) {
+  .bar-row { grid-template-columns: 100px minmax(0, 1fr) 70px; }
+}
+
+@media print {
+  .sidebar, .topbar, .no-print, .toast-stack { display: none !important; }
+  .admin-main .content { padding: 0; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
